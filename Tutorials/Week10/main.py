@@ -3,6 +3,7 @@ import os
 import random
 import sys
 
+import maze  # for the exercise call below (uncomment it after completing Q1-Q5)
 from maze import explore_maze
 
 
@@ -22,7 +23,7 @@ def main() -> int:
 
     line = inspect.currentframe().f_lineno + 2
     print(f"After completing the code in Q1-Q5 (maze.py), please also uncomment line {line} in main.py:\n")
-    # explore_maze_randomly()
+    # maze.explore_maze_randomly()
     return 0
 
 
