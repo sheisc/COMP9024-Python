@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""
+SCC: a Simple C Compiler (Python port of src/main.c).
+
+Usage:
+    python3 scc.py < tests/Factorial.scc > tests/Factorial.scc.s
+    python3 scc.py tests/Factorial.scc          # also writes tests/Factorial.scc.s
+"""
+from __future__ import annotations
+
+import sys
+
+import error
+import lex
+from emit import (INPUT_FORMAT_STR_NAME, OUTPUT_FORMAT_STR_NAME, EmitAssembly,
+                  EmitComments, EmitIntroduction, EmitLabel)
+from expr import Expect
+from func import EmitFuncDefNode, FunctionDefinitions
+from lex import SCC_EOF, TK_EOF
+from stmt import EmitStatementNode, GlobalDeclStatements
+
+# scc source code in memory
+srcCode: bytes = b"main() { long year; year = 2024; output(year); return 0;}"
+_srcPos: int = 0
+
+
+def NextCharFromMem() -> int:
+    """get the next char from memory"""
+    global _srcPos
+    if _srcPos >= len(srcCode):
+        return SCC_EOF
+    ch = srcCode[_srcPos]
+    _srcPos += 1
+    if ch == 0:
+        return SCC_EOF
+    return ch
+
+
+def NextCharFromInputFile() -> int:
+    """get the next char from an input file"""
+    fileInfo = lex.GetSccIOFileInfo()
+    b = fileInfo.sccSrcFile.read(1)
+    if not b:
+        return SCC_EOF
+    return b[0]
+
+
+def ReleaseResources(decls, funcs) -> None:
+    fileInfo = lex.GetSccIOFileInfo()
+    # close files
+    if fileInfo.sccSrcFile and fileInfo.sccSrcFile is not sys.stdin.buffer:
+        fileInfo.sccSrcFile.close()
+    if fileInfo.sccAssemblyFile:
+        if fileInfo.sccAssemblyFile is sys.stdout:
+            sys.stdout.flush()
+        else:
+            fileInfo.sccAssemblyFile.close()
+    # The heap memory (AST nodes) is reclaimed by Python's garbage collector.
+
+
+MAX_INPUT_LEN = 1020
+
+
+def InitSccIOFileInfo(argv: list[str]) -> None:
+    """
+    1. When the number of command-line arguments is 2,
+     e.g.,
+
+        ./scc ./tests/Factorial.scc
+
+     scc will open the input file specified in arg[1] ("./tests/Factorial.scc")
+     and
+     creat/open an output file ("./tests/Factorial.scc.s") for saving the assembly code generated.
+
+
+    2. In other cases,
+     scc will read the source code from the standard input (from the keyboard),
+     and write the assembly code generated to the standard output (to the screen).
+
+     But SHELL allows us to do I/O redirection.
+     In the following command, the standard input will be redirected to "./tests/Factorial.scc"
+     and the standard output will be "./tests/Factorial.scc.s".
+
+        ./scc < ./tests/Factorial.scc > ./tests/Factorial.scc.s
+
+     So, scc will read from "./tests/Factorial.scc" and write to "./tests/Factorial.scc.s".
+
+    3.
+    The global variables stdin/stdout/stderr in C library stand for Standard Input/Output/Error.
+
+        int number;
+
+        // read from the standard input
+        scanf("%d", &number);
+        fscanf(stdin, "%d", &number);
+
+        // write to the standard output
+        printf("%d\n", number);
+        fprintf(stdout, "%d\n", number);
+
+        // write to the standard error
+        perror("something wrong\n");
+        fprintf(stderr, "something wrong\n")
+    """
+    fileInfo = lex.GetSccIOFileInfo()
+    if len(argv) == 2:
+        fileInfo.inputFileName = argv[1]
+        try:
+            fileInfo.sccSrcFile = open(argv[1], "rb")
+        except OSError:
+            file, line = error.src_loc(0)
+            error.Error(file, line, "Can't open the input file '%s'\n", argv[1])
+        # Demo.scc  ---> Demo.scc.s
+        outputFileName = argv[1][:MAX_INPUT_LEN] + ".s"
+        try:
+            fileInfo.sccAssemblyFile = open(outputFileName, "w", newline="")
+        except OSError:
+            # close the input file.
+            fileInfo.sccSrcFile.close()
+            file, line = error.src_loc(0)
+            error.Error(file, line, "Can't open the output file'%s'\n", outputFileName)
+        lex.InitLexer(NextCharFromInputFile)
+    else:
+        # Use the default standard input/output
+        fileInfo.sccSrcFile = sys.stdin.buffer
+        fileInfo.sccAssemblyFile = sys.stdout
+        fileInfo.inputFileName = "stdin"
+
+        lex.InitLexer(NextCharFromInputFile)
+        # If you want to get the next char from memory, rather than stdin,
+        # just call:
+        #     lex.InitLexer(NextCharFromMem)
+        #
+        # Note:
+        #     No command-line arguments provided for scc.
+        # lex.InitLexer(NextCharFromMem)
+
+
+def main(argv: list[str]) -> int:
+    # Write '\n' as is (no '\r\n' translation), like the C version on Linux
+    sys.stdout.reconfigure(newline="")
+
+    InitSccIOFileInfo(argv)
+
+    ###########################################################################
+    # 1. Create an AST tree
+    ###########################################################################
+    lex.NEXT_TOKEN()
+    decls = GlobalDeclStatements()
+    funcs = FunctionDefinitions()
+    Expect(TK_EOF)
+
+    EmitIntroduction("# **************************** Auto-Generated by scc  "
+                     "*******************************#")
+    EmitIntroduction("#                                                        "
+                     "                            #")
+    EmitIntroduction("# 1. For better understanding of C, recursion, call "
+                     "stack, tree and linked list.     #")
+    EmitIntroduction("#                                                        "
+                     "                            #")
+    EmitIntroduction("# 2. No code optimization.                               "
+                     "                            #")
+    EmitIntroduction("#                                                        "
+                     "                            #")
+    EmitIntroduction("# 3. Three columns in the assembly file: assembly code, "
+                     "IR, and comments             #")
+    EmitIntroduction("#                                                        "
+                     "                            #")
+    EmitIntroduction("#                                                        "
+                     "   COMP9024                 #")
+    EmitIntroduction("# "
+                     "*********************************************************"
+                     "**************************#\n\n\n")
+
+    EmitComments("# Data Section")
+    # .data
+    # .input_fmtstr:	.string	"%ld"
+    # .output_fmtstr:	.string	"%ld\012"
+    EmitLabel(".data")
+    EmitAssembly("%s: .string \"%%ld\"", INPUT_FORMAT_STR_NAME)
+    EmitAssembly("%s: .string \"%%ld\\012\"", OUTPUT_FORMAT_STR_NAME)
+
+    ###########################################################################
+    # 2. Traverse the created AST tree
+    ###########################################################################
+    EmitStatementNode(decls)
+    # .text
+    # .globl	main
+    # main:
+    EmitFuncDefNode(funcs)
+    # Make the CSE vx19 machine happy.
+    #       .section	.note.GNU-stack,"",@progbits
+    # Otherwise, it complains:
+    #    /usr/bin/ld: warning: /tmp/ccbrczqL.o: missing .note.GNU-stack section implies executable stack
+    #    /usr/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+    EmitAssembly("\n\n   .section .note.GNU-stack,\"\",@progbits\n")
+    # Close opened files
+    ReleaseResources(decls, funcs)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
