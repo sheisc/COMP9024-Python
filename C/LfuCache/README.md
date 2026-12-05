@@ -1,0 +1,165 @@
+> **Python port.** This directory is a Python 3 port of the C project [COMP9024/C/LfuCache](https://github.com/sheisc/COMP9024/tree/main/C/LfuCache).
+> Run it with `python3 main.py` (or `make run`); `make` byte-compiles the sources, `make clean` removes generated files.
+> The tutorial text below is kept from the C version; C file names map to Python modules (e.g. src/main.c -> main.py, src/LfuCache.c -> lfu_cache.py).
+
+# LfuCache:  Least Frequently Used Cache
+
+Doubly linked list + Hashtable
+
+### How to use
+
+```sh
+LfuCache$ make CFLAGS="-fsanitize=address -O3 -Wall -g"
+
+LfuCache$ ./main
+
+```
+
+### Output
+
+```
+--------  PrintLfuCache(): put(1, 10) -----------
+
+	 ======  freq = 1, n = 1 ====== 
+
+		 key = 1, value = 10
+
+
+
+--------  PrintLfuCache(): put(2, 20) -----------
+
+	 ======  freq = 1, n = 2 ====== 
+
+		 key = 2, value = 20
+		 key = 1, value = 10
+
+
+
+--------  PrintLfuCache(): put(3, 30) -----------
+
+	 ======  freq = 1, n = 3 ====== 
+
+		 key = 3, value = 30
+		 key = 2, value = 20
+		 key = 1, value = 10
+
+
+
+--------  PrintLfuCache(): put(4, 40) -----------
+
+	 ======  freq = 1, n = 4 ====== 
+
+		 key = 4, value = 40
+		 key = 3, value = 30
+		 key = 2, value = 20
+		 key = 1, value = 10
+
+
+
+--------  PrintLfuCache(): get(1) -----------
+
+	 ======  freq = 1, n = 3 ====== 
+
+		 key = 4, value = 40
+		 key = 3, value = 30
+		 key = 2, value = 20
+	 ======  freq = 2, n = 1 ====== 
+
+		 key = 1, value = 10
+<1, 10>
+
+
+
+--------  PrintLfuCache(): get(2) -----------
+
+	 ======  freq = 1, n = 2 ====== 
+
+		 key = 4, value = 40
+		 key = 3, value = 30
+	 ======  freq = 2, n = 2 ====== 
+
+		 key = 2, value = 20
+		 key = 1, value = 10
+<2, 20>
+
+
+
+--------  PrintLfuCache(): get(3) -----------
+
+	 ======  freq = 1, n = 1 ====== 
+
+		 key = 4, value = 40
+	 ======  freq = 2, n = 3 ====== 
+
+		 key = 3, value = 30
+		 key = 2, value = 20
+		 key = 1, value = 10
+<3, 30>
+
+
+
+--------  PrintLfuCache(): get(4) -----------
+
+	 ======  freq = 2, n = 4 ====== 
+
+		 key = 4, value = 40
+		 key = 3, value = 30
+		 key = 2, value = 20
+		 key = 1, value = 10
+<4, 40>
+
+
+
+--------  PrintLfuCache(): put(5, 50) -----------
+
+	 ======  freq = 1, n = 1 ====== 
+
+		 key = 5, value = 50
+	 ======  freq = 2, n = 3 ====== 
+
+		 key = 4, value = 40
+		 key = 3, value = 30
+		 key = 2, value = 20
+
+
+
+--------  PrintLfuCache(): put(6, 60) -----------
+
+	 ======  freq = 1, n = 1 ====== 
+
+		 key = 6, value = 60
+	 ======  freq = 2, n = 3 ====== 
+
+		 key = 4, value = 40
+		 key = 3, value = 30
+		 key = 2, value = 20
+
+
+
+--------  PrintLfuCache(): put(7, 70) -----------
+
+	 ======  freq = 1, n = 1 ====== 
+
+		 key = 7, value = 70
+	 ======  freq = 2, n = 3 ====== 
+
+		 key = 4, value = 40
+		 key = 3, value = 30
+		 key = 2, value = 20
+
+
+
+--------  PrintLfuCache(): put(8, 80) -----------
+
+	 ======  freq = 1, n = 1 ====== 
+
+		 key = 8, value = 80
+	 ======  freq = 2, n = 3 ====== 
+
+		 key = 4, value = 40
+		 key = 3, value = 30
+		 key = 2, value = 20
+
+
+```
+
