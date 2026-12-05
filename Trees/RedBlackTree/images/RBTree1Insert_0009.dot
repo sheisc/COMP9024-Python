@@ -1,0 +1,11 @@
+digraph RBTree {
+"0x7809d6e6f970" -> {"0x7809d6e6f9c0"} [label="L"]
+"0x7809d6e6f970" -> {"0x7809d6e6f880"}  [label="R"]
+"0x7809d6e6f970" [label="20"] [color=grey] [style=filled] 
+"0x7809d6e6f9c0" [label="10"] [color=orangered] [style=filled] 
+"0x7809d6e6f880" [label="50"] [color=orangered] [style=filled] 
+
+label="
+
+Before RBTreeInsert(): node 30"
+}

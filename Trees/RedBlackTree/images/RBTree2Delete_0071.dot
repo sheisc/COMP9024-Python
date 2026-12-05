@@ -1,0 +1,15 @@
+digraph RBTree {
+"0x7809d6e6f420" -> {"0x7809d6e6f920"} [label="L"]
+"0x7809d6e6f420" -> {"0x7809d6e6fb50"}  [label="R"]
+"0x7809d6e6fb50" -> {"0x7809d6e6fb00"} [label="L"]
+"0x7809d6e6fb50" -> {"0x7809d6e6fab0"}  [label="R"]
+"0x7809d6e6f420" [label="70"] [color=grey] [style=filled] 
+"0x7809d6e6f920" [label="60"] [color=grey] [style=filled] 
+"0x7809d6e6fb50" [label="90"] [color=orangered] [style=filled] 
+"0x7809d6e6fb00" [label="80"] [color=grey] [style=filled] 
+"0x7809d6e6fab0" [label="100"] [color=grey] [style=filled] 
+
+label="
+
+Before RBTreeDelete(): node 70"
+}

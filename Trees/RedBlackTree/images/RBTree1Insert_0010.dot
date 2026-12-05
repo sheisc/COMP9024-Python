@@ -1,0 +1,16 @@
+digraph RBTree {
+"0x7809d6e6f970" -> {"0x7809d6e6f9c0"} [label="L"]
+"0x7809d6e6f970" -> {"0x7809d6e6f880"}  [label="R"]
+"0x7809d6e6f880" -> {"0x7809d6e6fa10"} [label="L"]
+"0x7809d6e6f880" -> {"0x1"}  [label="R"] [style=invis]
+"0x1" [style=invis]
+"0x7809d6e6f970" [label="20"] [color=grey] [style=filled] [shape=box]
+"0x7809d6e6f9c0" [label="10"] [color=orangered] [style=filled] 
+"0x7809d6e6f880" [label="50"] [color=orangered] [style=filled] 
+"0x7809d6e6fa10" [label="30"] [color=orangered] [style=filled] 
+
+label="
+
+red uncle + black grandparent:
+after coloring, propagate it upwards to: node 20"
+}

@@ -1,0 +1,23 @@
+digraph RBTree {
+"0x7809d6e6fa60" -> {"0x7809d6e6f970"} [label="L"]
+"0x7809d6e6fa60" -> {"0x7809d6e6f920"}  [label="R"]
+"0x7809d6e6f970" -> {"0x7809d6e6f9c0"} [label="L"]
+"0x7809d6e6f970" -> {"0x7809d6e6fa10"}  [label="R"]
+"0x7809d6e6f920" -> {"0x7809d6e6f880"} [label="L"]
+"0x7809d6e6f920" -> {"0x7809d6e6fb50"}  [label="R"]
+"0x7809d6e6fb50" -> {"0x7809d6e6f420"} [label="L"]
+"0x7809d6e6fb50" -> {"0x7809d6e6fab0"}  [label="R"]
+"0x7809d6e6fa60" [label="40"] [color=grey] [style=filled] 
+"0x7809d6e6f970" [label="20"] [color=orangered] [style=filled] 
+"0x7809d6e6f9c0" [label="10"] [color=grey] [style=filled] 
+"0x7809d6e6fa10" [label="30"] [color=grey] [style=filled] 
+"0x7809d6e6f920" [label="60"] [color=orangered] [style=filled] 
+"0x7809d6e6f880" [label="50"] [color=grey] [style=filled] 
+"0x7809d6e6fb50" [label="90"] [color=grey] [style=filled] 
+"0x7809d6e6f420" [label="70"] [color=orangered] [style=filled] 
+"0x7809d6e6fab0" [label="100"] [color=orangered] [style=filled] 
+
+label="
+
+After RBTreeInsert(): node 90"
+}

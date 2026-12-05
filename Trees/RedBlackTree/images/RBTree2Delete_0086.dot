@@ -1,0 +1,11 @@
+digraph RBTree {
+"0x7809d6e6fb50" -> {"0x7809d6e6fb00"} [label="L"]
+"0x7809d6e6fb50" -> {"0x1"}  [label="R"] [style=invis]
+"0x1" [style=invis]
+"0x7809d6e6fb50" [label="90"] [color=grey] [style=filled] 
+"0x7809d6e6fb00" [label="80"] [color=orangered] [style=filled] 
+
+label="
+
+Before RBTreeDelete(): node 90"
+}

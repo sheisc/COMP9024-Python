@@ -1,0 +1,7 @@
+digraph RBTree {
+"0x7809d6e6f880" [label="50"] [color=grey] [style=filled] 
+
+label="
+
+After RBTreeInsert(): node 50"
+}
