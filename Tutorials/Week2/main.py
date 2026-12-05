@@ -131,7 +131,7 @@ def main() -> int:
     swap2(i, j)
     print(f"i = {i}, j = {j}\n")
 
-    line = inspect.currentframe().f_lineno + 1
+    line = inspect.currentframe().f_lineno + 2
     print(f"After completing the code in Q1-Q5 (main.py), please also uncomment line {line} in main.py:\n")
     # test_bubble_sort2()
     return 0
