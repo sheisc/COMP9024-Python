@@ -1,0 +1,13 @@
+digraph TrieInsert {
+"0x7aa8e2a3f320" [label=" "] 
+"0x7aa8e2a00f80" [label="0"] [color=red]
+"0x7aa8e2a3f320" -> {"0x7aa8e2a00f80"}
+"0x7aa8e2a3f3b0" [label="1"] [color=red]
+"0x7aa8e2a3f320" -> {"0x7aa8e2a3f3b0"}
+"0x7aa8e2a17a40" [label="1"] 
+"0x7aa8e2a3f3b0" -> {"0x7aa8e2a17a40"}
+"0x7aa8e2a73ce0" [label="1"] 
+"0x7aa8e2a17a40" -> {"0x7aa8e2a73ce0"}
+"0x7aa8e2a73e00" [label="1"] [color=red]
+"0x7aa8e2a73ce0" -> {"0x7aa8e2a73e00"}
+}

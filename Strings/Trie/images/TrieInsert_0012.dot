@@ -1,0 +1,5 @@
+digraph TrieInsert {
+"0x7aa8e2a3f320" [label=" "] 
+"0x7aa8e2a3f3b0" [label="1"] [color=red]
+"0x7aa8e2a3f320" -> {"0x7aa8e2a3f3b0"}
+}
