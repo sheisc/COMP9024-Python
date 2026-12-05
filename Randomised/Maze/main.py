@@ -24,8 +24,8 @@ def main() -> None:
     # flush before printing more, keeps the order with os.system() output
     sys.stdout.flush()
 
-    print("After completing the code in Q1-Q5 (maze.py), please also uncomment line %d in %s:\n" %
-          (inspect.currentframe().f_lineno + 2, os.path.basename(__file__)))
+    line = inspect.currentframe().f_lineno + 2
+    print(f"After completing the code in Q1-Q5 (maze.py), please also uncomment line {line} in {os.path.basename(__file__)}:\n")
     # explore_maze_randomly()
 
 
