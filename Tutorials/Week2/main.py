@@ -67,7 +67,9 @@ def bubble_sort(ptr: list[int], n: int) -> None:
 
 # The C version disables the following code with "#if 0".
 # Here it is kept as an unused string literal; complete Q1-Q5 and turn it into code.
-"""
+# Tip: uncomment the hinted line in main() before removing the two r""" lines,
+# because removing them shifts the line numbers.
+r"""
 def is_less(a: int, b: int) -> bool:
     return a < b
 
@@ -82,9 +84,12 @@ ComparatorFuncPtr = Callable[[int, int], bool]
 
 def bubble_sort2(ptr: list[int], n: int, compare: ComparatorFuncPtr) -> None:
     for i_max in range(n - 2, -1, -1):
-        for i in range(____Q1_____, ____Q2____):
+        # C: for (int i = 0; ____Q1_____; _____Q2____) { ... }
+        i = 0
+        while ____Q1_____:
             if _____Q3_____:
                 ____Q4____
+            _____Q2____
 
 
 def test_bubble_sort2() -> int:
@@ -102,7 +107,7 @@ def test_bubble_sort2() -> int:
 
     # a variable which refers to the function is_less()
     fptr = ____Q5____
-    print("\\nBefore sorting:")
+    print("\nBefore sorting:")
     print_array(arr, length)
     bubble_sort2(arr, length, fptr)
     # in descending order
