@@ -1,0 +1,62 @@
+import inspect
+import os
+
+from graph import (create_graph, dijkstra, graph_add_edge, graph_add_node,
+                   print_graph, release_graph)
+
+NUM_OF_NODES = 8
+
+
+def main() -> int:
+    # Create a directed graph with 8 nodes
+    p_graph = create_graph(NUM_OF_NODES, True)
+
+    # node_names = ["A", "B", "C", "D", "E", "F", "G", "H"]
+    node_names = ["0", "1", "2", "3", "4", "5", "6", "7"]
+
+    # Add nodes
+    for u in range(NUM_OF_NODES):
+        graph_add_node(p_graph, u, node_names[u])
+    # edges: source node id, target node id, value of the edge
+    edges = [
+        [3, 0, 4],
+        [3, 4, 2],
+        [0, 2, 3],
+        [0, 4, 4],
+        [4, 2, 4],
+
+        [4, 6, 5],
+        [2, 5, 5],
+        [1, 2, 2],
+        [1, 5, 2],
+        [6, 5, 5],
+        [6, 7, 3],
+    ]
+
+    # Add edges
+    for e in edges:
+        graph_add_edge(p_graph, e[0], e[1], e[2])
+
+    print_graph(p_graph)
+
+    # create a sub-directory 'images' (if it is not present) in the current directory
+    os.system("mkdir -p images")
+    # remove the *.dot and *.png files in the directory 'images'
+    os.system("rm -f images/*.dot images/*.png")
+
+    u = 3
+
+    print(f"Dijkstra() starting from node {u}:\n")
+    dijkstra(p_graph, u)
+
+    print(f"\n\n\nDijkstra2() starting from node {u}:\n")
+    line = inspect.currentframe().f_lineno + 2
+    print(f"After completing the code in Q1-Q5 (graph.py), please also uncomment line {line} in main.py:\n")
+    # dijkstra2(p_graph, u)
+
+    release_graph(p_graph)
+    return 0
+
+
+if __name__ == "__main__":
+    main()
