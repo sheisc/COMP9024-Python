@@ -48,7 +48,7 @@ def main() -> int:
     recursive_dfs(p_graph, u)
 
     print(f"\n\nNonRecursiveDFS() starting from node {u}:")
-    line = inspect.currentframe().f_lineno + 1
+    line = inspect.currentframe().f_lineno + 2
     print(f"After completing the code in Q1-Q5 (graph.py), please also uncomment line {line} in main.py:\n")
     # non_recursive_dfs(p_graph, u)
 
