@@ -1,0 +1,35 @@
+digraph SplayTree {
+"0x7b9970d84780"  [label="50"] 
+"0x7b9970d84780" -> {"0x7b9970c23240"} [label="L"]
+"0x7b9970d84780" -> {"0x7b9970c23440"} [label="R"]
+"0x7b9970c23240"  [label="40"] 
+"0x7b9970c23240" -> {"0x7b9970cd58c0"} [label="L"]
+"0x7b9970c23240" -> {"0x1"} [label="R"] [style=invis]
+"0x1" [style=invis]
+"0x7b9970cd58c0"  [label="30"] 
+"0x7b9970cd58c0" -> {"0x7b9970d22440"} [label="L"]
+"0x7b9970cd58c0" -> {"0x2"} [label="R"] [style=invis]
+"0x2" [style=invis]
+"0x7b9970d22440"  [label="10"] 
+"0x7b9970d22440" -> {"0x3"} [label="L"] [style=invis]
+"0x3" [style=invis]
+"0x7b9970d22440" -> {"0x7b9970d22c40"} [label="R"]
+"0x7b9970d22c40"  [label="20"] 
+"0x7b9970c23440"  [label="80"] 
+"0x7b9970c23440" -> {"0x7b9970c23340"} [label="L"]
+"0x7b9970c23440" -> {"0x7b9970c233c0"} [label="R"]
+"0x7b9970c23340"  [label="60"] 
+"0x7b9970c23340" -> {"0x4"} [label="L"] [style=invis]
+"0x4" [style=invis]
+"0x7b9970c23340" -> {"0x7b9970c23280"} [label="R"]
+"0x7b9970c23280"  [label="70"] 
+"0x7b9970c233c0"  [label="90"] 
+"0x7b9970c233c0" -> {"0x5"} [label="L"] [style=invis]
+"0x5" [style=invis]
+"0x7b9970c233c0" -> {"0x7b9970c232c0"} [label="R"]
+"0x7b9970c232c0"  [label="100"] 
+
+label="
+
+SplayTreeSearch(50)"
+}

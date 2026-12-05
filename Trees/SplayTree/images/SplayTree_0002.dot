@@ -1,0 +1,15 @@
+digraph SplayTree {
+"0x7b9970d22440"  [label="10"] 
+"0x7b9970d22440" -> {"0x1"} [label="L"] [style=invis]
+"0x1" [style=invis]
+"0x7b9970d22440" -> {"0x7b9970d22c40"} [label="R"]
+"0x7b9970d22c40"  [label="20"] 
+"0x7b9970d22c40" -> {"0x2"} [label="L"] [style=invis]
+"0x2" [style=invis]
+"0x7b9970d22c40" -> {"0x7b9970d84780"} [label="R"]
+"0x7b9970d84780"  [label="50"] 
+
+label="
+
+SplayTreeInsert(10)"
+}

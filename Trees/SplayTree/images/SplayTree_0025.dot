@@ -1,0 +1,19 @@
+digraph SplayTree {
+"0x7b9970c23340"  [label="60"] 
+"0x7b9970c23340" -> {"0x1"} [label="L"] [style=invis]
+"0x1" [style=invis]
+"0x7b9970c23340" -> {"0x7b9970c23440"} [label="R"]
+"0x7b9970c23440"  [label="80"] 
+"0x7b9970c23440" -> {"0x2"} [label="L"] [style=invis]
+"0x2" [style=invis]
+"0x7b9970c23440" -> {"0x7b9970c233c0"} [label="R"]
+"0x7b9970c233c0"  [label="90"] 
+"0x7b9970c233c0" -> {"0x3"} [label="L"] [style=invis]
+"0x3" [style=invis]
+"0x7b9970c233c0" -> {"0x7b9970c232c0"} [label="R"]
+"0x7b9970c232c0"  [label="100"] 
+
+label="
+
+After SplayTreeDelete(70)"
+}
