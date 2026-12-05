@@ -1,6 +1,7 @@
 import inspect
 import os
 
+import graph  # for the exercise call below (uncomment it after completing Q1-Q5)
 from graph import (create_graph, dijkstra, graph_add_edge, graph_add_node,
                    print_graph, release_graph)
 
@@ -52,7 +53,7 @@ def main() -> int:
     print(f"\n\n\nDijkstra2() starting from node {u}:\n")
     line = inspect.currentframe().f_lineno + 2
     print(f"After completing the code in Q1-Q5 (graph.py), please also uncomment line {line} in main.py:\n")
-    # dijkstra2(p_graph, u)
+    # graph.dijkstra2(p_graph, u)
 
     release_graph(p_graph)
     return 0
