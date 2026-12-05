@@ -2,6 +2,7 @@ import inspect
 import os
 from types import SimpleNamespace
 
+import bitree  # for the exercise call below (uncomment it after completing Q1-Q5)
 from bitree import (BiTreeNode, BiTreeNodePtrRef, bi_tree_delete,
                     bi_tree_insert, bi_tree_min_value_node, gen_one_image,
                     in_order_traversal, release_binary_tree)
@@ -60,7 +61,7 @@ def main() -> int:
     node = None
     line = inspect.currentframe().f_lineno + 2
     print(f"After completing the code in Q1-Q5 (bitree.py), please also uncomment line {line} in main.py:\n")
-    # node = bi_tree_search(tree.root, target_val)
+    # node = bitree.bi_tree_search(tree.root, target_val)
     if node:
         print(f"Found: BiTreeSearch(root, {node.value.num_val}) == {target_val}\n")
     else:
