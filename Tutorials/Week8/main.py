@@ -1,6 +1,7 @@
 import inspect
 import os
 
+import bitree  # for the exercise call below (uncomment it after completing Q1-Q5)
 from bitree import (BiTreeNode, create_binary_tree, post_order_traversal,
                     post_order_traversal2, pre_order_traversal,
                     pre_order_traversal2, in_order_traversal,
@@ -45,7 +46,7 @@ def main() -> int:
     reset_node_state(root)
     line = inspect.currentframe().f_lineno + 2
     print(f"After completing the code in Q1-Q5 (bitree.py), please also uncomment line {line} in main.py:\n")
-    # in_order_traversal2(root, print_node_info)
+    # bitree.in_order_traversal2(root, print_node_info)
     print("\n")
 
     print("*****************  PostOrderTraversal2() **********************")

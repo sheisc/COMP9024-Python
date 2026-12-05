@@ -1,6 +1,6 @@
 # Tree Traversal
 
-> **Python port:** this directory is a Python 3 (standard library only) port of the original C tutorial. Run it with `python3 main.py` (or `make run`); `make` byte-compiles the sources and `make clean` removes caches. C module `src/Foo.c`/`Foo.h` corresponds to `foo.py` next to `main.py`. Generated `images/*.dot`/`*.png` are produced via the `dot` command (Graphviz). The `InOrderTraversal2_*.png` images come from the original (solved) C version.
+> **Python port:** this directory is a Python 3 (standard library only) port of the original C tutorial. Run it with `python3 main.py` (or `make run`); `make` byte-compiles the sources and `make clean` removes caches. C module `src/Foo.c`/`Foo.h` corresponds to `foo.py` next to `main.py`. Generated `images/*.dot`/`*.png` are produced via the `dot` command (Graphviz). The `InOrderTraversal2_*.png` images are copied from the original C version.
 
 ``` sh
 /*******************************************************************
