@@ -119,7 +119,7 @@ def gen_one_image(p_graph: Graph, graph_name: str, file_name: str, seq_no: int,
 
 # The C version disables non_recursive_dfs() with "#if 0".
 # Here it is kept as an unused string literal; complete Q1-Q5 and turn it into code.
-"""
+r"""
     Please complete the code in Q1-Q5:
 
     Q1:  create a data stack
@@ -139,17 +139,17 @@ def non_recursive_dfs(p_graph: Graph, u: int) -> None:
     assert p_stack
 
     gen_one_image(p_graph, "dfs", "images/NonRecursiveDFS", _non_recursive_dfs_cnt, visited)
-    print(f"\\n\\t\\t\\t\\tpush {u}")
+    print(f"\n\t\t\t\tpush {u}")
     ______Q2______
 
     while ______Q3______:
         print()
         print_stack(p_stack)
         cur_node_id = stack_pop(p_stack)
-        print(f"\\t\\t\\t\\tpop {cur_node_id}")
+        print(f"\t\t\t\tpop {cur_node_id}")
         if not visited[cur_node_id]:
             visited[cur_node_id] = 1
-            print(f"\\t\\t\\t\\t\\t\\tvisiting {p_graph.p_nodes[cur_node_id].name}")
+            print(f"\t\t\t\t\t\tvisiting {p_graph.p_nodes[cur_node_id].name}")
 
             _non_recursive_dfs_cnt += 1
             gen_one_image(p_graph, "dfs", "images/NonRecursiveDFS", _non_recursive_dfs_cnt, visited)
@@ -158,7 +158,7 @@ def non_recursive_dfs(p_graph: Graph, u: int) -> None:
             for v in range(p_graph.n - 1, -1, -1):
                 if matrix_element(p_graph, cur_node_id, v) == CONNECTED and not visited[v]:
                     ______Q4______
-                    print(f"\\t\\t\\t\\tpush {v}")
+                    print(f"\t\t\t\tpush {v}")
     print()
     ______Q5______
 """

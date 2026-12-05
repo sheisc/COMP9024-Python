@@ -1,6 +1,7 @@
 import inspect
 import os
 
+import graph  # for the exercise call below (uncomment it after completing Q1-Q5)
 from graph import (CONNECTED, create_graph, graph_add_edge, graph_add_node,
                    print_graph, recursive_dfs, release_graph)
 
@@ -50,7 +51,7 @@ def main() -> int:
     print(f"\n\nNonRecursiveDFS() starting from node {u}:")
     line = inspect.currentframe().f_lineno + 2
     print(f"After completing the code in Q1-Q5 (graph.py), please also uncomment line {line} in main.py:\n")
-    # non_recursive_dfs(p_graph, u)
+    # graph.non_recursive_dfs(p_graph, u)
 
     release_graph(p_graph)
     return 0
