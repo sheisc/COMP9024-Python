@@ -1,0 +1,21 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    // Needs the "Python Debugger" extension (ms-python.debugpy).
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "(debugpy) Launch",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scc.py",
+            "args": ["tests/Factorial.scc"],
+            "stopOnEntry": true,
+            //"cwd": "${fileDirname}",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+    ]
+}
